@@ -5,12 +5,14 @@ import { SmartLink, TextLink } from "./ui";
 /**
  * Footer line with a 1px top rule. Sits at the end of the last section.
  * `home`: "© 2026 Sayeef Mahmud · Dhaka" + profile links.
- * `caseStudy`: "© 2026 Sayeef Mahmud" + email.
+ * `caseStudy`: "© 2026 Sayeef Mahmud" + email (`site.email` unless `email` is given).
  */
 export function Footer({
   variant = "home",
+  email = site.email,
 }: {
   variant?: "home" | "caseStudy";
+  email?: string;
 }) {
   const home = variant === "home";
   return (
@@ -42,10 +44,10 @@ export function Footer({
         </ul>
       ) : (
         <SmartLink
-          href={`mailto:${site.email}`}
+          href={`mailto:${email}`}
           className="hit-area no-underline hover:text-fg"
         >
-          {site.email}
+          {email}
         </SmartLink>
       )}
     </footer>

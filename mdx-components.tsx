@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { isValidElement, type ReactNode } from "react";
 import { ArchitectureDiagram, CodeBlock, FeatureList, Results } from "@/components/case-study";
+import { site } from "@/content/site";
 import { slugify } from "@/lib/slug";
 
 // Components and element styles for every case-study MDX file
@@ -13,6 +14,17 @@ function textOf(node: ReactNode): string {
   if (Array.isArray(node)) return node.map(textOf).join("");
   if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
   return "";
+}
+
+export function MdxLink({ href = "", children }: { href?: string; children?: ReactNode }) {
+  return (
+    <a
+      href={href}
+      className="underline decoration-border2 underline-offset-4 transition-colors duration-150 ease-out hover:decoration-fg"
+    >
+      {children}
+    </a>
+  );
 }
 
 const components = {
@@ -29,14 +41,7 @@ const components = {
     <p className="mt-5 text-pretty [h2+&]:mt-4 [h3+&]:mt-1.5">{children}</p>
   ),
   strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
-  a: ({ href = "", children }) => (
-    <a
-      href={href}
-      className="underline decoration-border2 underline-offset-4 transition-colors duration-150 ease-out hover:decoration-fg"
-    >
-      {children}
-    </a>
-  ),
+  a: MdxLink,
   ul: ({ children }) => <ul className="mt-4 list-disc pl-5">{children}</ul>,
   ol: ({ children }) => <ol className="mt-4 list-decimal pl-5">{children}</ol>,
   li: ({ children }) => <li className="mt-1.5">{children}</li>,
@@ -48,6 +53,8 @@ const components = {
     const lang = /language-(\S+)/.exec(code?.className ?? "")?.[1];
     return <CodeBlock code={textOf(code?.children ?? children)} lang={lang} />;
   },
+  /** `<Email />`: the site's contact address as a mailto link. */
+  Email: () => <MdxLink href={`mailto:${site.email}`}>{site.email}</MdxLink>,
   FeatureList,
   ArchitectureDiagram,
   Results,
