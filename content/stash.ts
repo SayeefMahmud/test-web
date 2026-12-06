@@ -33,7 +33,7 @@ export const stashPages = {
     ] satisfies Link[],
     lede: "Stash doesn't collect any data. Your clipboard history stays on your computer, and nothing is sent to me or anyone else.",
     /** Mono line under the lede. Change the date whenever Stash's data handling changes. */
-    meta: "Last updated 5 December 2026. This policy covers Stash on every system, wherever you got it.",
+    meta: "Last updated 6 December 2026. This policy covers Stash on every system, wherever you got it.",
     description: "Stash collects no data. Your clipboard history stays on your computer.",
   },
 };

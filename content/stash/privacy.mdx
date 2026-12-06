@@ -14,18 +14,20 @@ Stash doesn't encrypt this data. It's protected by your computer's user account,
 - It has no accounts, analytics, ads, tracking or crash reporting.
 - It doesn't sell or share data, because it has none to share.
 
-Stash opens one connection, and it never leaves your computer: a local address (127.0.0.1) that makes sure only one copy of Stash runs at a time. That's why the Mac App Store lists network access for Stash.
+Stash opens one connection, and it never leaves your computer: a local address (127.0.0.1) that makes sure only one copy of Stash runs at a time. That's why the Mac App Store lists network access for Stash. The Microsoft Store says Stash "uses all system resources": that's its standard label for desktop apps, not a sign that Stash goes online.
 
 ## Permissions
 
 - **Accessibility (macOS):** used only to press ⌘V for you in the app you were using, so the item you pick is pasted there. Stash doesn't read your screen or record your typing.
+- **Pasting (Windows):** Stash sends a Ctrl+V key press to the app you were using. Windows doesn't ask for a permission for this. Stash doesn't read your screen or record your typing.
 - **Files:** Stash reads a file you copied only to paste it again, to check it still exists, or to save a copy when you pin it.
 
 ## Deleting your data
 
 - Clear history in Stash removes everything except pinned items. Pinned items stay until you unpin them.
 - Stash keeps only as many recent items as you choose in Settings. Older ones are deleted.
-- To remove everything, quit Stash, then delete the app and its data folder. On a Mac the folder is ~/Library/Containers/com.sayeefmahmud.stash. On Windows it's %APPDATA%\com.sayeefmahmud\stash.
+- To remove everything, quit Stash, then delete the app and its data folder. On a Mac the folder is ~/Library/Containers/com.sayeefmahmud.stash. On Linux it's ~/.local/share/com.sayeefmahmud.stash.
+- On Windows, uninstalling Stash from Settings → Apps removes its data too. If you installed it from outside the Microsoft Store, also delete %APPDATA%\com.sayeefmahmud\stash.
 
 ## Children
 
