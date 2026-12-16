@@ -53,8 +53,8 @@ export function ProjectRow({ project: p, index, headingLevel: Heading = "h3" }: 
     screenshot
   );
   const links = [
-    ...p.links.flatMap((l) => (l.href ? [{ label: l.label, href: l.href, arrow: "↗" as const }] : [])),
-    ...(caseStudy ? [{ label: labels.caseStudyLink, href: caseStudy, arrow: "→" as const }] : []),
+    ...p.links.flatMap((l) => (l.href ? [{ label: l.label, href: l.href, icon: l.icon, arrow: "↗" as const }] : [])),
+    ...(caseStudy ? [{ label: labels.caseStudyLink, href: caseStudy, icon: undefined, arrow: "→" as const }] : []),
   ];
 
   return (
@@ -108,6 +108,7 @@ export function ProjectRow({ project: p, index, headingLevel: Heading = "h3" }: 
                 <TextLink
                   href={l.href}
                   arrow={l.arrow}
+                  icon={l.icon}
                   aria-label={`${p.name} ${l.label}`}
                 >
                   {l.label}

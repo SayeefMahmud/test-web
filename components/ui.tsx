@@ -1,6 +1,7 @@
 import NextLink from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import type { Action, Fact, StatusKind } from "@/content/types";
+import type { Action, Fact, IconName, StatusKind } from "@/content/types";
+import { Icon } from "./icon";
 import { cx } from "./layout";
 
 // Small UI primitives: links, buttons, status badge, definition lists, rule lists.
@@ -58,25 +59,21 @@ type TextLinkProps = Omit<AnchorProps, "children"> & {
   variant?: keyof typeof textLinkVariants;
   /** ←, placed before the text; others go after it. */
   arrow?: Arrow;
+  /** Logo before the text; not underlined. */
+  icon?: IconName;
   children: ReactNode;
 };
 
 export function TextLink({
   variant = "underline",
   arrow,
+  icon,
   className,
   children,
   ...rest
 }: TextLinkProps) {
-  return (
-    <SmartLink
-      className={cx(
-        "hit-area transition-[color,text-decoration-color] duration-150 ease-out",
-        textLinkVariants[variant],
-        className,
-      )}
-      {...rest}
-    >
+  const text = (
+    <>
       {arrow === "←" && (
         <>
           <Glyph arrow={arrow} />{" "}
@@ -88,6 +85,26 @@ export function TextLink({
           {" "}
           <Glyph arrow={arrow} />
         </>
+      )}
+    </>
+  );
+  return (
+    <SmartLink
+      className={cx(
+        "hit-area transition-[color,text-decoration-color] duration-150 ease-out",
+        icon && "inline-flex items-center gap-2",
+        textLinkVariants[variant],
+        className,
+      )}
+      {...rest}
+    >
+      {icon ? (
+        <>
+          <Icon name={icon} className="size-4" />
+          <span>{text}</span>
+        </>
+      ) : (
+        text
       )}
     </SmartLink>
   );
@@ -124,6 +141,8 @@ type ButtonProps = Omit<AnchorProps, "children"> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   arrow?: Arrow;
+  /** Logo before the text. */
+  icon?: IconName;
   disabled?: boolean;
   children: ReactNode;
 };
@@ -133,6 +152,7 @@ export function Button({
   variant = "primary",
   size = "lg",
   arrow,
+  icon,
   disabled,
   className,
   children,
@@ -152,6 +172,7 @@ export function Button({
       )}
       {...rest}
     >
+      {icon && <Icon name={icon} className="-ml-1 mr-0.5 size-4" />}
       {children}
       {arrow && <Glyph arrow={arrow} />}
     </SmartLink>
@@ -175,6 +196,7 @@ export function ActionButton({
       variant={action.variant}
       size={size}
       arrow={action.arrow}
+      icon={action.icon}
       className={className}
     >
       {action.label}

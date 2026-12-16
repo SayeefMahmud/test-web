@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function StashSupportPage() {
   return (
-    <StashPage crumbs={page.crumbs} title={page.title} lede={page.lede}>
+    <StashPage crumbs={page.crumbs} title={page.title} lede={page.lede} actions={page.actions}>
       <Support components={stashMdxComponents} />
     </StashPage>
   );

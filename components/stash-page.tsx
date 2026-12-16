@@ -1,12 +1,12 @@
 import type { MDXComponents } from "mdx/types";
 import type { ReactNode } from "react";
 import { stashEmail } from "@/content/stash";
-import type { Link } from "@/content/types";
+import type { Action, Link } from "@/content/types";
 import { MdxLink } from "@/mdx-components";
 import { Footer } from "./footer";
 import { Header } from "./header";
 import { Section } from "./layout";
-import { TextLink } from "./ui";
+import { ActionRow, TextLink } from "./ui";
 
 // Layout of Stash's support and privacy pages: one centred 760px column with a breadcrumb,
 // a title and lede, then sections that each open with a 1px rule. Fonts, colours and type
@@ -26,12 +26,15 @@ export function StashPage({
   title,
   lede,
   meta,
+  actions = [],
   children,
 }: {
   crumbs: Link[];
   title: string;
   lede: string;
   meta?: string;
+  /** Buttons under the lede, e.g. the store links. */
+  actions?: Action[];
   children: ReactNode;
 }) {
   return (
@@ -64,8 +67,10 @@ export function StashPage({
             <h1 className="mt-10 font-serif text-display font-normal">{title}</h1>
             <p className="mt-4 font-serif text-cs-summary text-pretty">{lede}</p>
             {meta && <p className="mt-6 font-mono text-meta text-muted">{meta}</p>}
+            <ActionRow actions={actions} size="md" className="mt-6" />
 
-            <article className="mt-6 text-[18px]">{children}</article>
+            {/* Long paths (privacy page) wrap instead of widening the page on phones. */}
+            <article className="mt-6 text-[18px] wrap-break-word">{children}</article>
 
             <Footer variant="caseStudy" email={stashEmail} />
           </div>

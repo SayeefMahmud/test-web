@@ -5,6 +5,7 @@
 // Pending from the owner: link URLs (links without `href` are hidden) and
 // screenshots (`shot.src`; striped placeholder until then).
 
+import { stashStores } from "./stash";
 import type { Project } from "./types";
 
 export const projects: Project[] = [
@@ -45,14 +46,15 @@ export const projects: Project[] = [
     platform: "Desktop app",
     devices: "macOS · Windows",
     tech: ["Flutter", "Dart", "SQLite", "Swift platform channels"],
-    status: "macOS & Windows ready",
+    status: "Live",
     statusKind: "live",
-    links: [{ kind: "github", label: "GitHub" }],
+    links: [...stashStores, { kind: "github", label: "GitHub" }],
     frame: "app",
     shot: {
       label: "Screenshot: Stash popup, macOS",
-      src: "/images/projects/stash/popup.png",
-      aspect: 810 / 910,
+      // Light popup: it stands out on the media panel in both themes.
+      src: "/images/projects/stash/history-light.png",
+      aspect: 760 / 960,
     },
     accent: "#1D6B66",
   },

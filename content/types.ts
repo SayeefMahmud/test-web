@@ -61,6 +61,8 @@ export type ProjectLink = Link & {
   kind: ProjectLinkKind;
   /** Longer label used on the case-study hero buttons, e.g. "Visit live site". */
   ctaLabel?: string;
+  /** Logo before the label, e.g. the store's platform. */
+  icon?: IconName;
 };
 
 export type Project = {
@@ -144,9 +146,12 @@ export type Paragraph = {
   muted?: boolean;
 };
 
+/** Icons drawn by `components/icon.tsx`. */
+export type IconName = "github" | "linkedin" | "email" | "apple" | "windows";
+
 /** Icon-only profile link (hero). `label` is the accessible name. */
 export type IconLink = Link & {
-  icon: "github" | "linkedin" | "email";
+  icon: IconName;
 };
 
 export type Action = Link & {
@@ -154,6 +159,8 @@ export type Action = Link & {
   variant: "primary" | "secondary" | "outline" | "text";
   /** Trailing glyph: ↗ external, → internal, ↓ download. */
   arrow?: "↗" | "→" | "↓";
+  /** Logo before the label. */
+  icon?: IconName;
 };
 
 // ---------------------------------------------------------------------------

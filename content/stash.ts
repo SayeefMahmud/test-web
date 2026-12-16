@@ -3,7 +3,7 @@
 // Page bodies are `content/stash/support.mdx` and `content/stash/privacy.mdx`;
 // `<Email />` in them renders `stashEmail`.
 
-import type { Link } from "./types";
+import type { Action, Link, ProjectLink } from "./types";
 import { site } from "./site";
 
 const home: Link = { label: site.name, href: "/" };
@@ -12,6 +12,22 @@ const projects: Link = { label: "Projects", href: "/projects" };
 /** Contact address on the Stash pages (`<Email />` in their MDX); the rest of the site uses `site.email`. */
 export const stashEmail = "sayeefmahmudtonmoy@gmail.com";
 
+/** Store listings: links on the project row (`content/projects.ts`) and buttons on the Stash page. */
+export const stashStores = [
+  {
+    kind: "store",
+    label: "Mac App Store",
+    href: "https://apps.apple.com/app/id6843289998",
+    icon: "apple",
+  },
+  {
+    kind: "store",
+    label: "Microsoft Store",
+    href: "https://apps.microsoft.com/detail/9MXPD936ZRBL",
+    icon: "windows",
+  },
+] satisfies ProjectLink[];
+
 export const stashPages = {
   support: {
     path: "/projects/stash",
@@ -19,6 +35,13 @@ export const stashPages = {
     /** Breadcrumb trail; the last item (no `href`) is the current page. */
     crumbs: [home, projects, { label: "Stash" }] satisfies Link[],
     lede: "A small clipboard history for your desktop. Stash keeps what you copy, so you can find it and paste it again. Everything stays on your computer.",
+    /** Buttons under the lede. No ↗: with the logos, both must fit side by side at 390px. */
+    actions: stashStores.map(({ label, href, icon }): Action => ({
+      label,
+      href,
+      icon,
+      variant: "secondary",
+    })),
     description:
       "Stash keeps everything you copy, so you can paste it again. Help, contact and privacy for Stash on macOS and Windows.",
   },
